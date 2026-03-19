@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-/// Suggestion model
 class PlaceSuggestion {
   final String label;
   final double lat;
@@ -15,7 +14,6 @@ class PlaceSuggestion {
 }
 
 class PlaceServices {
-  // ✅ HTTPS (bitno za web)
   static const String _baseUrl = 'https://photon.komoot.io/api/';
 
   Future<List<PlaceSuggestion>> searchPlaces(String query) async {
@@ -25,7 +23,6 @@ class PlaceServices {
     final uri = Uri.parse(_baseUrl).replace(queryParameters: {
       'q': q,
       'limit': '7',
-      // opcionalno: 'lang': 'sr',
     });
 
     final res = await http.get(uri, headers: {
@@ -51,7 +48,6 @@ class PlaceServices {
       final state = (props['state'] ?? '').toString();
       final country = (props['country'] ?? '').toString();
 
-      // sklopi label
       final parts = <String>[];
       if (name.isNotEmpty) parts.add(name);
       if (city.isNotEmpty && city != name) parts.add(city);

@@ -10,7 +10,6 @@ class Ad {
   final String userId;
   final DateTime createdAt;
 
-  // ✅ NOVO
   final String imageUrl;
   final double? lat;
   final double? lng;
@@ -38,8 +37,6 @@ class Ad {
       'location': location,
       'userId': userId,
       'createdAt': Timestamp.fromDate(createdAt),
-
-      // ✅ NOVO
       'imageUrl': imageUrl,
       'lat': lat,
       'lng': lng,
@@ -68,8 +65,6 @@ class Ad {
       location: (data['location'] ?? '') as String,
       userId: (data['userId'] ?? '') as String,
       createdAt: created,
-
-      // ✅ NOVO (ovo je ključno!)
       imageUrl: (data['imageUrl'] ?? '') as String,
       lat: readDouble(data['lat']),
       lng: readDouble(data['lng']),

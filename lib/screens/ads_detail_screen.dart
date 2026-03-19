@@ -203,6 +203,7 @@ class AdDetailScreen extends StatelessWidget {
                       ? () {}
                       : () async {
                           try {
+                            // biranje datum i vreme
                             final pickedDate = await showDatePicker(
                               context: context,
                               initialDate:
@@ -226,7 +227,7 @@ class AdDetailScreen extends StatelessWidget {
                               pickedTime.hour,
                               pickedTime.minute,
                             );
-
+                            //kreiranje, ide iz service
                             await ReservationsService().createReservation(
                               adId: ad.id,
                               ownerId: ad.userId,

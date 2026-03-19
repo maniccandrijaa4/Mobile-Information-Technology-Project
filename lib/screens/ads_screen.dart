@@ -25,8 +25,6 @@ class _AdsScreenState extends State<AdsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this);
-
-    // ❌ Uklonjeno: seed test oglasa (hardcode)
   }
 
   @override
@@ -38,13 +36,13 @@ class _AdsScreenState extends State<AdsScreen>
   @override
   Widget build(BuildContext context) {
     final userProvider = Provider.of<UserProvider>(context);
-
-    // ✅ sakrij moje oglase iz glavne liste (samo kad nisam gost)
+    //moji ne vidim
     final excludeUid = (userProvider.isLoggedIn && !userProvider.isGuest)
         ? userProvider.uid
         : null;
 
     return StreamBuilder<List<Ad>>(
+      //prikaz oglasa
       stream: _adsService.watchAds(excludeUserId: excludeUid),
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
@@ -55,7 +53,7 @@ class _AdsScreenState extends State<AdsScreen>
         if (ads.isEmpty) {
           return const Center(child: Text('Nema oglasa.'));
         }
-
+        //src
         final stanoviFiltered = ads
             .where((ad) =>
                 ad.category == 'Stanovi' &&
@@ -166,7 +164,6 @@ class _AdsScreenState extends State<AdsScreen>
           ad: ad,
           imagePath: slikaPath,
           onTap: openDetails,
-          // "Rezerviši" na kartici samo otvara detalje (tamo pravi reservation)
           onReserve: (ad.category == 'Stanovi') ? () => openDetails() : null,
         );
       },

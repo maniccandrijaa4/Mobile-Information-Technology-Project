@@ -27,7 +27,6 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
 
   LatLng get _point => _selected ?? widget.initial;
 
-  // ✅ 1) BigDataCloud (najčešće radi u WEB-u bez CORS problema)
   Future<String?> _reverseBigDataCloud(LatLng p) async {
     final uri = Uri.parse(
       'https://api.bigdatacloud.net/data/reverse-geocode-client',
@@ -45,14 +44,11 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
 
     final data = jsonDecode(res.body) as Map<String, dynamic>;
 
-    // BigDataCloud polja (neka mogu biti prazna)
     final city = (data['city'] ?? '').toString().trim();
     final locality = (data['locality'] ?? '').toString().trim();
-    final principalSubdivision = (data['principalSubdivision'] ?? '')
-        .toString()
-        .trim(); // npr. okrug/pokrajina
+    final principalSubdivision =
+        (data['principalSubdivision'] ?? '').toString().trim();
 
-    // Preferiramo city, pa locality, pa principalSubdivision
     if (city.isNotEmpty) return city;
     if (locality.isNotEmpty) return locality;
     if (principalSubdivision.isNotEmpty) return principalSubdivision;
@@ -60,7 +56,6 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
     return null;
   }
 
-  // ✅ 2) Nominatim fallback (nekad radi, nekad blokira/rate limit)
   Future<String?> _reverseNominatim(LatLng p) async {
     final uri = Uri.parse('https://nominatim.openstreetmap.org/reverse')
         .replace(queryParameters: {
@@ -73,7 +68,6 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
 
     final res = await http.get(uri, headers: {
       'Accept': 'application/json',
-      // Nominatim voli da vidi User-Agent (na web-u header nekad browser ograniči, ali nije problem da stoji)
       'User-Agent': 'projekatoglasimit/1.0 (flutter web)',
     });
 
@@ -110,13 +104,13 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
       if (b != null && b.isNotEmpty) return b;
     } catch (_) {}
 
-    // ✅ nema koordinata u UI — ako baš ništa ne uspe
     return 'Nepoznata lokacija';
   }
 
+  //ide u add ads screen
   Future<void> _save() async {
     final picked = _selected ?? widget.initial;
-
+    //reverse geokodiranje
     setState(() => _saving = true);
     try {
       final city = await _reverseToCity(picked);
@@ -147,6 +141,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
         ],
       ),
       body: FlutterMap(
+        //ontap na mapu, prikaz markera
         mapController: _mapController,
         options: MapOptions(
           center: _point,

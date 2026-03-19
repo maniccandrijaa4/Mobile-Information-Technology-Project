@@ -11,11 +11,10 @@ class ChatService {
     final a = uid1.compareTo(uid2) <= 0 ? uid1 : uid2;
     final b = uid1.compareTo(uid2) <= 0 ? uid2 : uid1;
 
-    // ⚠️ OSTAVI OVAKO (duple donje crte), da se poklapa sa bazom
     return '${adId}__${a}__${b}';
   }
 
-  /// ✅ Kreira chat ako ne postoji i vraća chatId (bez ref.get(), da ne puca na rules)
+  //kriranje chata
   Future<String> createOrGetChat({
     required String adId,
     required String adTitle,
@@ -25,30 +24,21 @@ class ChatService {
     final chatId = buildChatId(adId: adId, uid1: ownerId, uid2: otherUserId);
     final ref = _db.collection('chats').doc(chatId);
 
-    // ✅ NEMA GET-a -> nema permission denied na nepostojeći chat doc
-    // merge:true -> ako postoji, samo update-uje polja, ako ne postoji, kreira
     await ref.set({
       'adId': adId,
       'adTitle': adTitle,
       'ownerId': ownerId,
       'participants': [ownerId, otherUserId],
-
-      // ova polja neka postoje uvek
       'lastMessage': '',
       'lastSenderId': '',
-
-      // updatedAt uvek osveži
       'updatedAt': FieldValue.serverTimestamp(),
-
-      // createdAt će se postaviti pri prvom kreiranju (ako doc nije postojao)
-      // (ako već postoji, merge će overwrite-ovati; nije kritično za funkcionalnost)
       'createdAt': FieldValue.serverTimestamp(),
     }, SetOptions(merge: true));
 
     return chatId;
   }
 
-  /// ✅ LISTA CHATOVA za ulogovanog korisnika
+//lista
   Stream<QuerySnapshot<Map<String, dynamic>>> watchMyChats(String uid) {
     return _db
         .collection('chats')
@@ -57,7 +47,7 @@ class ChatService {
         .snapshots();
   }
 
-  /// ✅ PORUKE u chatu
+//chat
   Stream<QuerySnapshot<Map<String, dynamic>>> watchMessages(String chatId) {
     return _db
         .collection('chats')
@@ -67,7 +57,7 @@ class ChatService {
         .snapshots();
   }
 
-  /// ✅ SLANJE PORUKE
+  //slanje
   Future<void> sendMessage({
     required String chatId,
     required String senderId,
@@ -94,7 +84,6 @@ class ChatService {
     });
   }
 
-  /// ✅ USERNAME IZ users/{uid}
   Future<String> getUsername(String uid) async {
     if (uid.trim().isEmpty) return 'Korisnik';
 

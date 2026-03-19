@@ -24,6 +24,7 @@ class FavoritesService {
         .map((doc) => doc.exists);
   }
 
+  //dodaj i ukloni
   Future<void> toggleFavorite({
     required String uid,
     required String adId,

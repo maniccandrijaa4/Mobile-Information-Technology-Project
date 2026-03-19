@@ -46,6 +46,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
         children: [
           Expanded(
             child: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+              //chat
               stream: _chatService.watchMessages(widget.chatId),
               builder: (context, snap) {
                 if (snap.hasError) {

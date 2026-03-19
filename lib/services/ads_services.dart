@@ -3,7 +3,7 @@ import '../models/ads.dart';
 
 class AdsService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
-
+  //prikaz oglasa, ide u ads screen
   Stream<List<Ad>> watchAds({String? excludeUserId}) {
     return _db
         .collection('ads')
@@ -25,6 +25,7 @@ class AdsService {
     return snap.docs.map((d) => Ad.fromDoc(d)).toList();
   }
 
+  //poziva se u add ads
   Future<void> addAd(Ad ad) async {
     final data = ad.toMap();
 

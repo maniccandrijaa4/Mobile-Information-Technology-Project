@@ -54,6 +54,7 @@ class _ChatScreenState extends State<ChatScreen> {
         ),
       ),
       body: StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
+        //lista chatova
         stream: _chatService.watchMyChats(uid),
         builder: (context, snap) {
           if (snap.hasError) {
@@ -92,7 +93,6 @@ class _ChatScreenState extends State<ChatScreen> {
               final participants =
                   (data['participants'] ?? []) as List<dynamic>;
 
-              // nađi drugog korisnika
               String otherUid = '';
               for (final p in participants) {
                 final s = p.toString();
@@ -123,7 +123,7 @@ class _ChatScreenState extends State<ChatScreen> {
                         MaterialPageRoute(
                           builder: (_) => ConversationScreen(
                             chatId: doc.id,
-                            title: otherName, // ✅ username
+                            title: otherName,
                           ),
                         ),
                       );

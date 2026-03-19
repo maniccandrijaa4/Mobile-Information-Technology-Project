@@ -22,7 +22,6 @@ class _AddAdScreenState extends State<AddAdScreen> {
   final _price = TextEditingController();
   final _imageUrl = TextEditingController();
 
-  // ✅ Lokacija (grad) se popunjava iz mape
   final _location = TextEditingController();
 
   String _category = 'Stanovi';
@@ -66,7 +65,7 @@ class _AddAdScreenState extends State<AddAdScreen> {
 
   Future<void> _pickOnMap() async {
     final initial = _pickedLatLng ?? _fallbackInitial();
-
+    //mapa
     final result = await Navigator.push<MapPickResult?>(
       context,
       MaterialPageRoute(builder: (_) => MapPickerScreen(initial: initial)),
@@ -75,7 +74,7 @@ class _AddAdScreenState extends State<AddAdScreen> {
     if (result != null) {
       setState(() {
         _pickedLatLng = result.latLng;
-        _location.text = result.city; // ✅ samo grad/adresa
+        _location.text = result.city;
       });
     }
   }
@@ -103,7 +102,6 @@ class _AddAdScreenState extends State<AddAdScreen> {
                   style: TextStyle(fontSize: 16),
                 ),
               ),
-
             TextField(
               controller: _title,
               decoration: const InputDecoration(
@@ -112,7 +110,6 @@ class _AddAdScreenState extends State<AddAdScreen> {
               ),
             ),
             const SizedBox(height: 12),
-
             TextField(
               controller: _desc,
               decoration: const InputDecoration(
@@ -122,7 +119,6 @@ class _AddAdScreenState extends State<AddAdScreen> {
               maxLines: 3,
             ),
             const SizedBox(height: 12),
-
             TextField(
               controller: _price,
               decoration: const InputDecoration(
@@ -131,8 +127,6 @@ class _AddAdScreenState extends State<AddAdScreen> {
               ),
             ),
             const SizedBox(height: 12),
-
-            // ✅ samo grad/adresa, bez koordinata
             TextField(
               controller: _location,
               readOnly: true,
@@ -143,7 +137,6 @@ class _AddAdScreenState extends State<AddAdScreen> {
               ),
             ),
             const SizedBox(height: 10),
-
             SizedBox(
               width: double.infinity,
               child: OutlinedButton.icon(
@@ -156,9 +149,7 @@ class _AddAdScreenState extends State<AddAdScreen> {
                     : _pickOnMap,
               ),
             ),
-
             const SizedBox(height: 12),
-
             TextField(
               controller: _imageUrl,
               decoration: const InputDecoration(
@@ -168,7 +159,6 @@ class _AddAdScreenState extends State<AddAdScreen> {
               ),
             ),
             const SizedBox(height: 12),
-
             DropdownButtonFormField<String>(
               value: _category,
               items: const [
@@ -182,12 +172,11 @@ class _AddAdScreenState extends State<AddAdScreen> {
                 border: OutlineInputBorder(),
               ),
             ),
-
             const SizedBox(height: 16),
-
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
+                //klik na dugme dodaj oglas ili izmeni
                 onPressed: (!userProvider.isLoggedIn || userProvider.isGuest)
                     ? null
                     : () async {
@@ -235,7 +224,7 @@ class _AddAdScreenState extends State<AddAdScreen> {
                             lat: _pickedLatLng!.latitude,
                             lng: _pickedLatLng!.longitude,
                           );
-
+                          //await iz service za dodavanje
                           await AdsService().addAd(ad);
 
                           if (!context.mounted) return;

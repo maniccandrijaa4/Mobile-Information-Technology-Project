@@ -3,8 +3,7 @@ import '../models/reservation.dart';
 
 class ReservationsService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
-
-  // ✅ Moje rezervacije (ja rezervisao)
+  //ja rez
   Stream<List<Reservation>> watchMyReservations(String uid) {
     return _db
         .collection('reservations')
@@ -14,7 +13,7 @@ class ReservationsService {
         .map((s) => s.docs.map((d) => Reservation.fromDoc(d)).toList());
   }
 
-  // ✅ Rezervacije za moje oglase (neko rezervisao moje)
+//za moje oglase rez
   Stream<List<Reservation>> watchReservationsForMyAds(String ownerId) {
     return _db
         .collection('reservations')
@@ -24,7 +23,6 @@ class ReservationsService {
         .map((s) => s.docs.map((d) => Reservation.fromDoc(d)).toList());
   }
 
-  /// ✅ Kreira rezervaciju odmah kao "reserved" sa datumom i vremenom.
   Future<void> createReservation({
     required String adId,
     required String adTitle,
@@ -32,9 +30,10 @@ class ReservationsService {
     required String reservedBy,
     required DateTime dateTime,
   }) async {
+    //upis
     await _db.collection('reservations').add({
       'adId': adId,
-      'adTitle': adTitle, // ✅ NOVO
+      'adTitle': adTitle,
       'ownerId': ownerId,
       'reservedBy': reservedBy,
       'status': 'reserved',
@@ -43,7 +42,6 @@ class ReservationsService {
     });
   }
 
-  // ✅ otkazivanje (ako hoćeš)
   Future<void> cancelReservation(String reservationId) async {
     await _db.collection('reservations').doc(reservationId).update({
       'status': 'canceled',

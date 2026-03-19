@@ -55,6 +55,7 @@ class _MyReservationsScreenState extends State<MyReservationsScreen>
       body: TabBarView(
         controller: _tab,
         children: [
+          //prikaz za rez
           _ReservationsList(
             stream: ReservationsService().watchMyReservations(uid),
             showCancel: true,

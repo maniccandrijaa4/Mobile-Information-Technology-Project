@@ -7,7 +7,7 @@ import '../services/favorites_services.dart';
 
 class AdCard extends StatelessWidget {
   final Ad ad;
-  final String imagePath; // fallback asset
+  final String imagePath;
   final VoidCallback onTap;
   final VoidCallback? onReserve;
 
@@ -20,11 +20,12 @@ class AdCard extends StatelessWidget {
   }) : super(key: key);
 
   Widget _buildImage() {
-    final url = ad.imageUrl.trim(); // ✅ BITNO
+    //slika link
+    final url = ad.imageUrl.trim();
 
     if (url.isNotEmpty) {
       return Image.network(
-        url, // ✅ koristi trimovan url
+        url,
         fit: BoxFit.cover,
         errorBuilder: (_, __, ___) => Image.asset(imagePath, fit: BoxFit.cover),
       );

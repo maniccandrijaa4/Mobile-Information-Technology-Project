@@ -90,6 +90,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         setState(() => _loading = true);
 
                         try {
+                          //klik na registruj se
                           await AuthService().register(
                             email: emailController.text,
                             password: passwordController.text,

@@ -9,7 +9,7 @@ class UserProvider extends ChangeNotifier {
   String _role = 'GUEST'; // GUEST / USER / ADMIN
 
   bool get isLoggedIn => _isLoggedIn;
-  String? get username => _email; // tvoj UI koristi username/email
+  String? get username => _email;
   String? get uid => _uid;
 
   String get role => _role;

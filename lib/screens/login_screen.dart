@@ -86,6 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           setState(() => _loading = true);
 
                           try {
+                            //kad se klikne login
                             final auth = AuthService();
                             final cred = await auth.login(
                               email: emailController.text,
@@ -136,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   onPressed: () {
                     final userProvider =
                         Provider.of<UserProvider>(context, listen: false);
-
+                    //lokalno, ne firebase
                     userProvider.loginAsGuest();
 
                     Navigator.pushReplacement(

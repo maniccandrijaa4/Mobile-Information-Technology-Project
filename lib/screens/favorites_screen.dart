@@ -24,6 +24,7 @@ class FavoritesScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Moji omiljeni oglasi')),
       body: StreamBuilder<Set<String>>(
+        //uzmi id za omiljeni
         stream: FavoritesService().watchFavoriteIds(uid),
         builder: (context, favSnap) {
           if (favSnap.hasError) {
@@ -47,7 +48,7 @@ class FavoritesScreen extends StatelessWidget {
           if (favIds.isEmpty) {
             return const Center(child: Text('Nemaš omiljene oglase.'));
           }
-
+          //prikazi filtrirani oglasi
           return StreamBuilder<List<Ad>>(
             stream: AdsService().watchAds(),
             builder: (context, adsSnap) {
@@ -67,7 +68,7 @@ class FavoritesScreen extends StatelessWidget {
               if (!adsSnap.hasData) {
                 return const Center(child: Text('Nema podataka.'));
               }
-
+              //filtriranje oglasa koji su omiljeni
               final favAds =
                   adsSnap.data!.where((a) => favIds.contains(a.id)).toList();
 
